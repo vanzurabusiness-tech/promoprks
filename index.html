@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Claim Your $500 Bath &amp; Body Works Gift Code</title>
-  <meta name="description" content="Follow four simple steps to claim your $500 Bath &amp; Body Works Gift Code.">
-  <meta property="og:title" content="Claim Your $500 Bath &amp; Body Works Gift Code">
-  <meta property="og:description" content="Follow four simple steps to claim your $500 Bath &amp; Body Works Gift Code.">
+  <title>Claim Your $750 Nordstrom Gift Code</title>
+  <meta name="description" content="Follow four simple steps to claim your $750 Nordstrom Gift Code.">
+  <meta property="og:title" content="Claim Your $750 Nordstrom Gift Code">
+  <meta property="og:description" content="Follow four simple steps to claim your $750 Nordstrom Gift Code.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   
@@ -24,22 +24,22 @@
             serif: ['"DM Serif Display"', 'serif'],
           },
           colors: {
-            background: '#F4F8FC',
-            foreground: '#0B2239',
+            background: '#FAF9F7', // Nordstrom clean warm off-white
+            foreground: '#111111', // Nordstrom signature jet black
             card: '#FFFFFF',
             primary: {
-              DEFAULT: '#005699', // Bath & Body Works signature blue
+              DEFAULT: '#111111',
               foreground: '#FFFFFF',
             },
-            secondary: '#D6E8F7',
-            blush: '#E3EFFA', // Soft gingham blue tint
-            'muted-foreground': '#526A80',
-            icon: '#005699',
-            ring: '#005699',
+            secondary: '#E6E1D8',
+            blush: '#EFECE6', // Soft warm neutral tint
+            'muted-foreground': '#5C5A55',
+            icon: '#111111',
+            ring: '#111111',
           },
           boxShadow: {
-            card: '0 4px 20px -2px rgba(0, 86, 153, 0.08), 0 1px 3px rgba(0, 86, 153, 0.04)',
-            cta: '0 10px 25px -5px rgba(0, 86, 153, 0.45)',
+            card: '0 4px 20px -2px rgba(17, 17, 17, 0.06), 0 1px 3px rgba(17, 17, 17, 0.04)',
+            cta: '0 10px 25px -5px rgba(17, 17, 17, 0.35)',
           }
         }
       }
@@ -55,13 +55,11 @@
       width: 100%;
     }
 
-    /* Jemný Bath & Body Works gingham (károvaný) vzor na pozadí */
-    .bbw-gingham-bg {
-      background-color: #F4F8FC;
-      background-image: 
-        linear-gradient(90deg, rgba(0, 86, 153, 0.035) 50%, transparent 50%),
-        linear-gradient(rgba(0, 86, 153, 0.035) 50%, transparent 50%);
-      background-size: 48px 48px;
+    /* Jemná texturovaná mřížka v pozadí pro luxusní department store nádech */
+    .nordstrom-bg {
+      background-color: #FAF9F7;
+      background-image: radial-gradient(rgba(17, 17, 17, 0.045) 1px, transparent 1px);
+      background-size: 24px 24px;
     }
 
     @keyframes rise {
@@ -95,50 +93,39 @@
   </style>
 </head>
 
-<body class="bbw-gingham-bg text-foreground antialiased selection:bg-primary selection:text-white">
+<body class="nordstrom-bg text-foreground antialiased selection:bg-primary selection:text-white">
   <div class="relative min-h-screen">
     
-    <!-- Dekorativní prvky pozadí (Bath & Body Works styl - zachováno rozložení a velikosti) -->
+    <!-- Dekorativní prvky pozadí (Nordstrom minimalistický luxusní styl - zachováno rozložení a velikosti) -->
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-      <!-- Levý horní roh: Stylizovaný gingham kruh -->
-      <svg viewBox="0 0 200 200" class="drift absolute -left-24 -top-24 h-64 w-64 opacity-85 md:h-96 md:w-96 max-md:opacity-20" aria-hidden="true">
-        <defs>
-          <pattern id="gingham-pattern" width="24" height="24" patternUnits="userSpaceOnUse">
-            <rect width="24" height="24" fill="#E3EFFA"/>
-            <rect width="12" height="12" fill="#005699" fill-opacity="0.25"/>
-            <rect x="12" y="12" width="12" height="12" fill="#005699" fill-opacity="0.25"/>
-            <rect x="12" width="12" height="12" fill="#005699" fill-opacity="0.1"/>
-            <rect y="12" width="12" height="12" fill="#005699" fill-opacity="0.1"/>
-          </pattern>
-        </defs>
-        <circle cx="100" cy="100" r="100" fill="url(#gingham-pattern)"></circle>
+      <!-- Levý horní roh: Geometrické soustředné kruhy -->
+      <svg viewBox="0 0 200 200" class="drift absolute -left-24 -top-24 h-64 w-64 opacity-80 md:h-96 md:w-96 max-md:opacity-20" aria-hidden="true">
+        <circle cx="100" cy="100" r="100" class="fill-primary/10"></circle>
         <circle cx="100" cy="100" r="66" class="fill-background"></circle>
-        <circle cx="100" cy="100" r="33" class="fill-primary/20"></circle>
+        <circle cx="100" cy="100" r="33" class="fill-primary/15"></circle>
       </svg>
 
       <!-- Levý čtverec se zaoblením -->
       <div class="absolute left-10 top-56 hidden h-24 w-24 rotate-12 rounded-3xl bg-blush border border-primary/10 md:block"></div>
 
       <!-- Ikona: Nákupní taška -->
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag absolute left-36 top-72 hidden h-16 w-16 -rotate-12 text-icon/25 md:block" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag absolute left-36 top-72 hidden h-16 w-16 -rotate-12 text-icon/20 md:block" aria-hidden="true">
         <path d="M16 10a4 4 0 0 1-8 0"></path>
         <path d="M3.103 6.034h17.794"></path>
         <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path>
       </svg>
 
       <!-- Pravý horní prstenec -->
-      <div class="absolute -right-20 top-10 h-56 w-56 rounded-full border-[28px] border-primary/15 md:h-80 md:w-80 md:border-[40px] max-md:opacity-25"></div>
+      <div class="absolute -right-20 top-10 h-56 w-56 rounded-full border-[28px] border-primary/10 md:h-80 md:w-80 md:border-[40px] max-md:opacity-25"></div>
       <div class="absolute right-24 top-80 hidden h-10 w-10 rounded-full bg-secondary md:block"></div>
 
-      <!-- Ikona: Vonná svíčka -->
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="drift absolute right-40 top-[26rem] hidden h-20 w-20 rotate-6 text-primary/30 md:block" aria-hidden="true">
-        <path d="M12 2c1.5 2 2.5 3.2 2.5 4.8a2.5 2.5 0 0 1-5 0C9.5 5.2 10.5 4 12 2z"></path>
-        <rect x="6" y="10" width="12" height="11" rx="2"></rect>
-        <line x1="6" y1="14" x2="18" y2="14"></line>
+      <!-- Ikona: Móda / Oblečení -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shirt drift absolute right-40 top-[26rem] hidden h-20 w-20 rotate-6 text-primary/25 md:block" aria-hidden="true">
+        <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path>
       </svg>
 
       <!-- Ikona: Třpytky -->
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles absolute right-[22%] top-24 hidden h-8 w-8 text-primary/40 lg:block" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles absolute right-[22%] top-24 hidden h-8 w-8 text-primary/30 lg:block" aria-hidden="true">
         <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path>
         <path d="M20 2v4"></path>
         <path d="M22 4h-4"></path>
@@ -146,7 +133,7 @@
       </svg>
 
       <!-- Levý dolní kruh -->
-      <svg viewBox="0 0 200 200" class="absolute -bottom-28 -left-28 h-72 w-72 opacity-15 md:opacity-25" aria-hidden="true">
+      <svg viewBox="0 0 200 200" class="absolute -bottom-28 -left-28 h-72 w-72 opacity-10 md:opacity-15" aria-hidden="true">
         <circle cx="100" cy="100" r="100" class="fill-primary"></circle>
         <circle cx="100" cy="100" r="80" class="fill-background"></circle>
         <circle cx="100" cy="100" r="60" class="fill-primary"></circle>
@@ -154,27 +141,24 @@
         <circle cx="100" cy="100" r="20" class="fill-primary"></circle>
       </svg>
 
-      <!-- Ikona: Lahvička mýdla / parfému -->
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="absolute bottom-48 left-24 hidden h-20 w-20 text-icon/20 md:block" aria-hidden="true">
-        <path d="M10 2h4"></path>
-        <path d="M12 2v3"></path>
-        <rect x="7" y="7" width="10" height="14" rx="2"></rect>
-        <path d="M9 5h6v2H9z"></path>
-        <path d="M7 12h10"></path>
+      <!-- Ikona: Cenovka / Luxusní nákupy -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="absolute bottom-48 left-24 hidden h-20 w-20 text-icon/15 md:block" aria-hidden="true">
+        <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path>
+        <circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle>
       </svg>
 
       <!-- Pravý dolní kruh -->
-      <div class="absolute -bottom-32 -right-24 h-80 w-80 rounded-full bg-blush opacity-80 max-md:opacity-50"></div>
-      <div class="absolute bottom-40 right-28 hidden h-16 w-16 rounded-full border-[10px] border-primary/20 md:block"></div>
+      <div class="absolute -bottom-32 -right-24 h-80 w-80 rounded-full bg-blush opacity-90 max-md:opacity-60"></div>
+      <div class="absolute bottom-40 right-28 hidden h-16 w-16 rounded-full border-[10px] border-primary/15 md:block"></div>
     </div>
 
     <!-- Hlavní obsah (1:1 rozměry a typografie) -->
     <main class="relative z-10 px-5 pt-10">
       <div class="content-col">
-        <!-- Logo Bath & Body Works -->
+        <!-- Logo Nordstrom -->
         <img 
-          src="https://logos-world.net/wp-content/uploads/2020/11/Bath-Body-Works-Logo.png" 
-          alt="Bath &amp; Body Works" 
+          src="https://1000logos.net/wp-content/uploads/2022/08/Nordstrom-logo.png" 
+          alt="Nordstrom" 
           class="rise mx-auto h-auto w-56 sm:w-64 object-contain" 
           style="animation-delay:0ms"
         >
@@ -184,7 +168,7 @@
         </h1>
 
         <p class="rise mt-3 text-center text-[15px] text-muted-foreground" style="animation-delay:160ms">
-          Follow these simple steps to claim your <span class="font-semibold text-primary">$500</span> <span class="font-semibold text-primary">Bath &amp; Body Works</span> Gift Code
+          Follow these simple steps to claim your <span class="font-semibold text-primary">$750</span> <span class="font-semibold text-primary">Nordstrom</span> Gift Code
         </p>
 
         <!-- 4 kroky (1:1 výška 62px, zaoblení 19px, ikony) -->
@@ -222,7 +206,7 @@
 
           <li class="rise flex h-[62px] items-center gap-4 rounded-[19px] bg-card px-4 shadow-card border border-primary/10" style="animation-delay:480ms">
             <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">4</span>
-            <span class="flex-1 text-[14.5px] leading-snug text-foreground">Enjoy your <span class="font-semibold text-primary">$500 Bath &amp; Body Works gift code!</span></span>
+            <span class="flex-1 text-[14.5px] leading-snug text-foreground">Enjoy your <span class="font-semibold text-primary">$750 Nordstrom gift code!</span></span>
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gift h-5 w-5 shrink-0 text-icon" aria-hidden="true">
               <path d="M12 7v14"></path>
               <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path>
@@ -234,13 +218,13 @@
       </div>
     </main>
 
-    <!-- Sticky CTA tlačítko s novým odkazem -->
+    <!-- Sticky CTA tlačítko s Nordstrom odkazem -->
     <div class="sticky bottom-0 z-40 mt-5 bg-background/90 backdrop-blur-sm px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
       <div class="content-col rise" style="animation-delay:560ms">
         <a 
-          href="https://giftclick.org/?offer_id=2634&amp;aff_id=167172" 
+          href="https://giftclick.org/?offer_id=4632&amp;aff_id=167172" 
           aria-disabled="false" 
-          class="flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primary text-base font-bold uppercase tracking-wider text-primary-foreground shadow-cta transition-all duration-200 hover:scale-[1.02] hover:brightness-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:ring-offset-2"
+          class="flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primary text-base font-bold uppercase tracking-wider text-primary-foreground shadow-cta transition-all duration-200 hover:scale-[1.02] hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:ring-offset-2"
         >
           Claim Now
         </a>
@@ -336,7 +320,7 @@
       </div>
 
       <footer class="content-col py-12 text-center text-[11px] leading-relaxed text-muted-foreground">
-        This reward offer is a promotion and is not affiliated with, sponsored, or endorsed by Bath &amp; Body Works. Completion of the required steps is necessary to receive the reward.
+        This reward offer is a promotion and is not affiliated with, sponsored, or endorsed by Nordstrom. Completion of the required steps is necessary to receive the reward.
       </footer>
     </section>
   </div>
