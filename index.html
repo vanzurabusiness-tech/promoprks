@@ -5,10 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Nordstrom Rewards</title>
 
-  <!-- Google Fonts: Playfair Display (editorial akcent) + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Google Analytics 4 (G-BV47JTL2R9) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BV47JTL2R9"></script>
@@ -21,21 +20,18 @@
 
   <style>
     :root {
-      --bg-page: #F3F1EC;
-      --bg-surface: #FFFFFF;
-      --bg-card: #FAF9F7;
-      --bg-card-hover: #F5F2EC;
-      --ink-primary: #141414;
-      --ink-secondary: #5C5955;
-      --ink-muted: #7C7872;
-      --line-soft: #E5E1DA;
+      --bg: #f6f5f2;
+      --surface: #ffffff;
+      --surface-alt: #faf9f7;
+      --ink: #141414;
+      --ink-soft: #5f5d59;
+      --ink-muted: #827f7a;
+      --line: #e4e1dc;
       --line-strong: #141414;
-      --accent-warm: #C7B9A5;
-      --shadow-main: 0 20px 44px rgba(20, 20, 20, 0.07);
-      --shadow-cta: 0 12px 24px rgba(20, 20, 20, 0.22);
-      --radius-shell: 26px;
-      --radius-item: 15px;
-      --radius-btn: 14px;
+      --accent-soft: #ebe7e0;
+      --shadow-card: 0 12px 30px rgba(20, 20, 20, 0.06);
+      --shadow-cta: 0 10px 22px rgba(20, 20, 20, 0.22);
+      --shadow-toast: 0 10px 28px rgba(20, 20, 20, 0.16);
     }
 
     * {
@@ -48,395 +44,432 @@
       min-height: 100%;
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background:
-        radial-gradient(ellipse 85% 45% at 50% 0%, rgba(199, 185, 165, 0.28), transparent 70%),
-        var(--bg-page);
-      color: var(--ink-primary);
+        radial-gradient(circle at 50% 0%, rgba(20, 20, 20, 0.05), transparent 48%),
+        var(--bg);
+      color: var(--ink);
       -webkit-font-smoothing: antialiased;
     }
 
+    .top-bar {
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 500;
+      text-align: center;
+      padding: 9px 12px;
+      letter-spacing: 0.01em;
+    }
+
+    .top-bar a {
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
     .wrap {
-      padding: 14px 12px calc(24px + env(safe-area-inset-bottom));
+      padding: 16px 12px calc(76px + env(safe-area-inset-bottom));
     }
 
     .container {
       max-width: 420px;
       margin: 0 auto;
-      background: var(--bg-surface);
-      border: 1px solid var(--line-soft);
-      border-radius: var(--radius-shell);
-      box-shadow: var(--shadow-main);
-      padding: 24px 18px 22px;
-      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+      padding: 22px 16px 20px;
     }
 
-    .brand-block {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .brand {
-      font-size: 21px;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--ink-primary);
-      padding-left: 0.22em; /* vyrovnání letter-spacingu uprostřed */
-    }
-
-    .brand-rule {
+    .logo-wrap {
       display: flex;
+      justify-content: center;
       align-items: center;
-      gap: 6px;
-      margin-top: 9px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
-    .brand-rule span {
+    .logo-wrap img {
+      max-width: 175px;
+      height: auto;
       display: block;
-      height: 1.5px;
-      width: 22px;
-      background: var(--ink-primary);
     }
 
-    .brand-rule i {
-      display: block;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--accent-warm);
+    .brand-divider {
+      width: 48px;
+      height: 2px;
+      background: var(--line-strong);
+      margin: 0 auto 18px;
+      opacity: 0.85;
     }
 
-    h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 31px;
-      line-height: 1.1;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--ink-primary);
-      margin: 0 0 10px;
+    .hero-upto {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 4px;
     }
 
-    .sub {
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: var(--ink-secondary);
-      margin: 0 auto 20px;
-      max-width: 34ch;
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 37px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      text-align: center;
+      color: var(--ink);
+      margin: 0 0 24px;
     }
 
     .steps {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .step {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: var(--radius-item);
-      border: 1px solid var(--line-soft);
-      background: var(--bg-card);
-      text-align: left;
-      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+      gap: 11px;
+      padding: 11px 13px;
+      border-radius: 15px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
     }
 
     .step:hover {
-      border-color: #CFC9BE;
-      background: var(--bg-card-hover);
-      transform: translateY(-1px);
+      border-color: #cfc9c0;
+      background: #f5f2ed;
     }
 
-    .num {
+    .step-num {
       width: 28px;
       height: 28px;
-      border-radius: 9px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
-      font-weight: 800;
-      color: #FFFFFF;
-      background: var(--ink-primary);
       flex: 0 0 28px;
     }
 
     .step-text {
       font-size: 13px;
-      line-height: 1.38;
-      font-weight: 700;
-      color: var(--ink-primary);
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
     }
 
-    .btn {
+    .cta {
       width: 100%;
-      height: 54px;
-      margin-top: 18px;
-      border-radius: var(--radius-btn);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--ink-primary);
-      color: #FFFFFF;
+      height: 52px;
+      margin-top: 16px;
+      border: none;
+      border-radius: 14px;
+      background: var(--ink);
+      color: #ffffff;
+      font-family: inherit;
       font-size: 13.5px;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      text-decoration: none;
+      cursor: pointer;
       box-shadow: var(--shadow-cta);
-      transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.16s ease, background-color 0.16s ease;
     }
 
-    .btn:hover {
+    .cta:hover {
       background: #262626;
       transform: translateY(-1px);
-      box-shadow: 0 14px 28px rgba(20, 20, 20, 0.26);
     }
 
-    .btn:active {
+    .cta:active {
       transform: translateY(0);
     }
 
-    .fineprint {
+    .cta-note {
       font-size: 11px;
       line-height: 1.45;
       color: var(--ink-muted);
-      margin: 10px auto 0;
-      max-width: 38ch;
-    }
-
-    .faq-section {
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line-soft);
+      text-align: center;
+      margin-top: 9px;
     }
 
     .faq-title {
-      margin: 0 0 11px;
+      margin: 22px 0 10px;
       font-size: 16px;
       font-weight: 800;
-      text-align: left;
-      color: var(--ink-primary);
+      color: var(--ink);
       letter-spacing: -0.015em;
     }
 
     .faq {
-      border: 1px solid var(--line-soft);
+      border: 1px solid var(--line);
       border-radius: 16px;
       overflow: hidden;
-      background: var(--bg-surface);
+      background: var(--surface);
     }
 
     .faq-item + .faq-item {
-      border-top: 1px solid var(--line-soft);
+      border-top: 1px solid var(--line);
     }
 
     .faq-q {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      background: transparent;
+      padding: 13px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      text-align: left;
-      color: var(--ink-primary);
+      gap: 10px;
       cursor: pointer;
+      user-select: none;
+      background: var(--surface);
       transition: background-color 0.15s ease;
     }
 
     .faq-q:hover {
-      background: var(--bg-card);
+      background: var(--surface-alt);
     }
 
-    .faq-icon {
-      flex: 0 0 18px;
-      height: 18px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      transition: transform 0.24s ease;
+    .arrow {
+      font-size: 16px;
+      line-height: 1;
+      color: var(--ink-soft);
+      transition: transform 0.2s ease;
     }
 
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
-      color: var(--ink-primary);
+    .faq-q.open .arrow {
+      transform: rotate(90deg);
+      color: var(--ink);
     }
 
     .faq-a {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.26s ease;
-      background: var(--bg-card);
-    }
-
-    .faq-a p {
-      margin: 0;
-      padding: 10px 14px 13px;
       font-size: 12px;
       line-height: 1.5;
-      color: var(--ink-secondary);
-      text-align: left;
+      color: var(--ink-soft);
+      background: var(--surface-alt);
+      padding: 0 14px;
+      transition: max-height 0.25s ease, padding 0.25s ease;
     }
 
-    .faq-item.open .faq-a {
+    .faq-a.open {
       max-height: 180px;
+      padding: 10px 14px 13px;
     }
 
-    @media (max-width: 360px) {
-      .container {
-        padding: 20px 14px 18px;
-      }
-      h1 {
-        font-size: 28px;
-      }
-      .step-text {
-        font-size: 12.5px;
-      }
+    .trustpilot {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .tp-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .tp-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .tp-stars {
+      color: #00b67a;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    .tp-score {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tp-count {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .notification {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      max-width: 396px;
+      margin: 0 auto;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 12px;
+      line-height: 1.35;
+      box-shadow: var(--shadow-toast);
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .notification.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .diamond {
+      color: #e6d8c3;
+      font-size: 12px;
+      flex: 0 0 auto;
     }
   </style>
 </head>
 
 <body>
+  <div class="top-bar">
+    ⚡ Limited Amount Available — 7,893 Claimed ·
+    <a href="https://giftclick.org/?offer_id=1325&aff_id=167172" onclick="trackClaimClick('top_bar')">Claim Yours →</a>
+  </div>
+
   <div class="wrap">
-    <main class="container">
-      <div class="brand-block">
-        <div class="brand">Nordstrom</div>
-        <div class="brand-rule" aria-hidden="true">
-          <span></span>
-          <i></i>
-          <span></span>
-        </div>
+    <div class="container">
+      <div class="logo-wrap">
+        <img src="https://1000logos.net/wp-content/uploads/2022/08/Nordstrom-logo.png" alt="Nordstrom">
       </div>
+      <div class="brand-divider" aria-hidden="true"></div>
 
-      <h1>Complete Your Registration</h1>
-
-      <p class="sub">
-        Follow these simple steps to complete your registration and access your exclusive offer.
-      </p>
+      <div class="hero-upto">UP TO</div>
+      <div class="hero-title">$500 Exclusive<br>Member Discount</div>
 
       <div class="steps">
         <div class="step">
-          <div class="num">1</div>
-          <div class="step-text">Click on "Claim Now"</div>
+          <div class="step-num">1</div>
+          <div class="step-text">Click "Claim Now"</div>
         </div>
-
         <div class="step">
-          <div class="num">2</div>
-          <div class="step-text">Enter your email and basic information</div>
+          <div class="step-num">2</div>
+          <div class="step-text">Enter your email and basic info</div>
         </div>
-
         <div class="step">
-          <div class="num">3</div>
-          <div class="step-text">Complete 4–6 sponsored deals</div>
+          <div class="step-num">3</div>
+          <div class="step-text">Complete 3-5 sponsored deals</div>
         </div>
-
         <div class="step">
-          <div class="num">4</div>
-          <div class="step-text">Enjoy your exclusive offer</div>
+          <div class="step-num">4</div>
+          <div class="step-text">Enjoy your $500 reward!</div>
         </div>
       </div>
 
-      <a
-        id="claim-cta"
-        class="btn"
-        href="https://giftclick.org/?offer_id=1325&aff_id=167172"
-        rel="nofollow noopener"
-      >
-        CLAIM NOW
-      </a>
+      <button type="button" class="cta" onclick="claimNow()">Claim Now</button>
+      <div class="cta-note">Completion of sponsored deals is required to claim your reward.</div>
 
-      <div class="fineprint">
-        By clicking "Claim Now", you agree to complete the required steps shown to access your offer.
+      <div class="faq-title">Frequently Asked Questions</div>
+      <div class="faq">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggle(this)">How long do the deals take? <span class="arrow">›</span></div>
+          <div class="faq-a">Most deals take just a few minutes to complete. You can finish them at your own pace with no time limit once you've registered.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggle(this)">What are deals? <span class="arrow">›</span></div>
+          <div class="faq-a">Deals are sponsored offers from partner brands like free trials, discount sign-ups, or sample requests. They're how the gift card is funded.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggle(this)">How many deals do I have to do? <span class="arrow">›</span></div>
+          <div class="faq-a">We recommend completing 4 to 5 deals to qualify. The more deals you complete beyond that, the higher your gift card value climbs.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggle(this)">When will I receive my reward? <span class="arrow">›</span></div>
+          <div class="faq-a">Once your deals are verified, your Nordstrom gift card will be delivered to the email address you registered in 24-48 hours.</div>
+        </div>
       </div>
 
-      <section class="faq-section" aria-labelledby="faq-heading">
-        <h2 id="faq-heading" class="faq-title">Frequently Asked Questions</h2>
-
-        <div class="faq">
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false">
-              <span>How long does it take?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a">
-              <p>
-                Most users finish within a few minutes depending on the available offers.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false">
-              <span>What are sponsored deals?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a">
-              <p>
-                These are random tasks to test like apps/games, surveys, filling out forms.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false">
-              <span>How many offers do I complete?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a">
-              <p>
-                Typically between 4–6 offers depending on eligibility requirements.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false">
-              <span>When is access processed?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-a">
-              <p>
-                Processing times may vary, but most users receive confirmation within 24–48 hours.
-              </p>
-            </div>
-          </div>
+      <div class="trustpilot">
+        <div class="tp-label">Excellent</div>
+        <div class="tp-row">
+          <div class="tp-stars">★★★★★</div>
+          <div class="tp-score">4.8 / 5</div>
         </div>
-      </section>
-    </main>
+        <div class="tp-count">Based on <strong>5,000+ reviews</strong> on Trustpilot</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notification" id="notif" aria-live="polite">
+    <span class="diamond">♦</span>
+    <span id="notif-text"><strong>Hannah P.</strong> just claimed their $300 reward</span>
   </div>
 
   <script>
-    const faqItems = document.querySelectorAll(".faq-item");
-    faqItems.forEach((item) => {
-      const btn = item.querySelector(".faq-q");
-      btn.addEventListener("click", () => {
-        const isOpen = item.classList.toggle("open");
-        btn.setAttribute("aria-expanded", String(isOpen));
-      });
-    });
+    const OFFER_URL = "https://giftclick.org/?offer_id=1325&aff_id=167172";
 
-    const claimBtn = document.getElementById("claim-cta");
-    if (claimBtn) {
-      claimBtn.addEventListener("click", () => {
-        if (typeof gtag === "function") {
-          gtag("event", "claim_now_click", {
-            offer_id: "1325",
-            aff_id: "167172",
-            brand: "Nordstrom"
-          });
-        }
-      });
+    function trackClaimClick(source) {
+      if (typeof gtag === "function") {
+        gtag("event", "claim_now_click", {
+          offer_id: "1325",
+          aff_id: "167172",
+          brand: "Nordstrom",
+          click_source: source || "main_cta"
+        });
+      }
     }
+
+    function claimNow() {
+      trackClaimClick("main_cta");
+      window.location.href = OFFER_URL;
+    }
+
+    function toggle(el) {
+      el.classList.toggle("open");
+      el.nextElementSibling.classList.toggle("open");
+    }
+
+    const names = [
+      "Brittany C.", "Ashley M.", "Lauren T.", "Jessica R.", "Megan K.",
+      "Taylor S.", "Hannah P.", "Olivia W.", "Emily D.", "Madison H.",
+      "Sophia L.", "Chloe B.", "Avery N.", "Samantha J.", "Rachel G.",
+      "Kayla F.", "Natalie V.", "Amber C.", "Stephanie Z.", "Nicole Y."
+    ];
+    const amounts = [150, 200, 250, 300, 350, 400, 450, 500];
+
+    function randomItem(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function showNotif() {
+      const notif = document.getElementById("notif");
+      const text = document.getElementById("notif-text");
+      const name = randomItem(names);
+      const amount = randomItem(amounts);
+      text.innerHTML = "<strong>" + name + "</strong> just claimed their $" + amount + " reward";
+      notif.classList.add("visible");
+      setTimeout(() => {
+        notif.classList.remove("visible");
+      }, 4000);
+    }
+
+    setTimeout(() => {
+      showNotif();
+      setInterval(showNotif, 12000);
+    }, 2000);
   </script>
 </body>
 </html>
